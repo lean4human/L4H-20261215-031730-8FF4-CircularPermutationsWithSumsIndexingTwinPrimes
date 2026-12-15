@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时前提不成立。n=1、2、4、101 都在全称量词的有效范围内。",
+      "clause": "positive-size",
+      "conclusion": "每个正整数 n 都要有合格排列，且 n 的范围没有上界。",
+      "definitions": "正整数用带下界 0<n 的自然数表示。",
+      "dependencies": "使用自然数类型及严格序。",
+      "hypotheses": "原文、README 第 13 行及管理登记中英假设只要求 n 为正整数。",
+      "nonvacuity": "n=1 是允许的最小参数，排列 (0,1) 满足该例的条件。",
+      "quantifiers": "先对所有自然数 n 量化，再在 0<n 的前提下要求存在排列，得到原文对所有正整数的要求。",
+      "scope_and_credit": "README 第 5、13 行与 Target 第 4 行对应。备注所报告的有限验证不进入 n 的定义。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时标签为 0 和 1，共两个位置。循环允许任一起点代表同一圈，断言存在一个代表即可。",
+      "clause": "permutation",
+      "conclusion": "每个标签恰出现一次。存在量词的位置保留了全圈共用一个排列的要求。",
+      "definitions": "Equiv.Perm (Fin (n+1)) 是从有限位置集到同一有限标签集的双射，位置 j 的标签就是 i_j。",
+      "dependencies": "使用 Fin 的索引范围及 Equiv.Perm 的双射性。",
+      "hypotheses": "位置和标签的范围同为 0 到 n。原文允许所有起点和末项，没有规定 i_0=0 或 i_n=n。",
+      "nonvacuity": "每个 Fin (n+1) 都有恒等排列可供检查。最小规模的恒等排列 (0,1) 符合原文。",
+      "quantifiers": "每个正整数 n 先取一个 perm，随后所有位置的判断都使用这一个 perm。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行对应。取值区间与排列条件归于原猜想。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时仍有从 0 到 1 和从 1 到 0 两个位置步骤，两个无向端点相同。",
+      "clause": "cyclic-successor",
+      "conclusion": "检查全部 n 条连续位置边和最后的闭合边，其末项为 i_n+i_0。",
+      "definitions": "后继的下标是 (i.val+1) % (n+1)。当 i.val<n 时结果为 i.val+1，当 i.val=n 时结果为 0。",
+      "dependencies": "使用自然数取模、Nat.mod_lt 及 Nat.succ_pos。",
+      "hypotheses": "Nat.mod_lt 的正除数条件由 Nat.succ_pos n 提供。位置已由 Fin (n+1) 限定。",
+      "nonvacuity": "对排列 (0,1)，起始位置及最后位置均被量化，最后的位置后继确实回到 0。",
+      "quantifiers": "在选定的排列内，对全部 n+1 个位置 i 取后继并施加条件。",
+      "scope_and_credit": "README 第 5 行的最后一项 i_n+i_0 与 Target 第 6–7 行对应。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许标签 0 作为一个加数。n=1 时两个位置都得到 1。",
+      "clause": "adjacent-sum",
+      "conclusion": "普通边给出 i_j+i_{j+1}，闭合边给出 i_n+i_0。出现相同和时各位置仍接受同一个判定。",
+      "definitions": "先取 perm i 与 perm next 的标签值，再按自然数加法求和。取模只用于计算 next。",
+      "dependencies": "使用 Fin.val、已选定的排列和自然数加法。",
+      "hypotheses": "两个加数都是 0 到 n 的标签。原文没有相邻和两两不同的假设。",
+      "nonvacuity": "在 (0,1) 上使用正向边与闭合边，分别读出 0+1 和 1+0。",
+      "quantifiers": "每个位置独立定义本位置的 k，随后立即检查该 k 的条件。",
+      "scope_and_credit": "README 第 5 行的相邻和列表与 Target 第 8 行对应。求和方式来自原文。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 被原文的 ℤ⁺ 和 Lean 的 0<k 同时排除。k=1 在允许范围内。",
+      "clause": "positive-sum",
+      "conclusion": "k 的正性与两个素性条件一同保留，并保证 6k≥6。",
+      "definitions": "原文集合中 k∈ℤ⁺ 的成员资格，在 k 已为自然数时写成 0<k。",
+      "dependencies": "使用自然数非负性及严格序。",
+      "hypotheses": "n>0 使相邻的两个位置不同，双射使其标签也不同。两个非负且不同的标签之和为正。",
+      "nonvacuity": "n=1 时可取 k=1，满足正性。",
+      "quantifiers": "选定排列的每个相邻和 k 都必须满足 0<k。",
+      "scope_and_credit": "README 第 5 行的正性短语与 Target 第 9 行的首项合取对应。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 给出 (5,7)。只满足其中一个素性条件的值会被排除，例如 k=4 给出 23 与 25。",
+      "clause": "twin-primality",
+      "conclusion": "两个数必须都为素数。题面没有对 k 本身附加素性、整除或互素条件。",
+      "definitions": "Nat.Prime 用于两个具体自然数。它们相差 2，两个素性条件正是原文这对数构成孪生素数的条件。",
+      "dependencies": "使用 Nat.Prime、自然数加法与乘法，以及在 6k≥1 时与整数减法一致的自然数减法。",
+      "hypotheses": "k>0 使 Lean 中的 6*k−1 不发生截断。表达式正负号、系数 6 及 k 的作用范围均与中英题面一致。",
+      "nonvacuity": "最小规模的两个位置都使用 k=1，因而同时满足两项。",
+      "quantifiers": "对每个位置的同一个 k，同时检查 6k−1 及 6k+1。",
+      "scope_and_credit": "README 第 5 行与 Target 第 9 行的最后两项合取对应。在管理登记中，孪生素数猜想的蕴涵和 Hou 的有限验证都引自备注 3.11。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dae12c2c7abc77bb75ce8163456d3bc1d189c005408c734a8bd8f07e85b29c87",
+  "repository": "lean4human/L4H-20261215-031730-8FF4-CircularPermutationsWithSumsIndexingTwinPrimes",
+  "reviewer_operation": "site-review-6UCdFy9fxWHv0HGkwG5pJ3htPe2wabY67iVuUNB7EF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 paper.pdf 提取首页及第 13 页。首页作者、刊名、卷期、刊载页段和 arXiv 第 9 版日期与登记引文一致。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定原文目录的 identity.json 一致。将断行、下标及数学排版还原后，Conjecture 3.11 的整句、提出日期及紧随其后的备注与 source-item.json 一致。第 13 页后续的 3.12 另有 n>2 及 Sophie Germain 素数条件。固定原文目录中标为 proved 的档案、站点记录和书面论证都对应第 12 页的 3.9，其端点、排除值及互素条件属于该题。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13\n\n实际管理快照 admin-current.json 与 registered-context.json 的 body 相同。永久题号为 L4H-20261215-031730-8FF4-CircularPermutationsWithSumsIndexingTwinPrimes，内部记录为 6b20b14ade896e54160f8ff4，登记和发布修订号均为 1。coordinates.json 与 review-context.json 相同，review-entry.original.json 的对应字段一致，来源审核状态为 awaiting_review。冻结 README 第 1、5、9、13 行分别与管理登记的英文题名、题面、出处及假设逐字相同。管理登记的中文题面与英文题面均先对所有正整数 n 量化，再取 0 到 n 的一个循环排列，逐项列出相邻和直到 i_{n−1}+i_n、i_n+i_0，并要求每一个 k 为正且 6k−1 与 6k+1 都是素数。管理登记中的 leanStatement 解码所得 UTF-8 字节与冻结 Target.lean 完全一致，含末尾换行，重算 SHA-256 与目标坐标一致。\n\n给定排列，把 Lean 的 perm j 读成纸面的 i_j，反向可由标签序列的无重复且穷尽性取得 Fin (n+1) 自等价。对 j<n，取模后继为 j+1，对 j=n 为 0，因此 Lean 逐位置检验的 k 与原文逐项相同。相邻和使用标签的自然数值直接相加，仅位置后继取模。k>0 使 6k−1 的自然数减法与整数公式相同。两素数相差 2。这样两种表述对每个排列给出相同判定，也在同一全称范围内要求一个合格排列。若猜想成立，取标签 n 所在位置的相邻和便有 k≥n，故 6k−1≥6n−1，得到备注所说的孪生素数无界性。此蕴涵属于来源背景。\n\n主引文的 role 为 original-conjecture，登记提出者 Zhi-Wei Sun、提出年份 2013 与所引 arXiv 版本年份 2020。主引文和备注引文的中英定位都落在 13 页第 3 节。第二条引文定位到备注前两句，保留为无角色的背景引文。Qing-Hu Hou 的有限验证由 priorCredit 归给本人。所给 3.11 原文及备注没有全范围书面解答，登记使用 open-question 和 conjecture，主题为数论及组合数学，来源类型为研究论文。所给 results.ndjson 的 q-2、3-11-synonym、sun-3.11、paper-arxiv、paper-title 均为 HTTP 200，候选为空且没有后续游标。查重结论限于这几条回执。审核依据为固定文件的静态对照。https://arxiv.org/pdf/1309.1679v9#page=13",
+  "source_digest": "ada0cb4bf6fd92bc152101488eeeb43fa9c3a5f750ce1ee0c9dc11e4e510f2fd",
+  "target_id": "proposition"
+}

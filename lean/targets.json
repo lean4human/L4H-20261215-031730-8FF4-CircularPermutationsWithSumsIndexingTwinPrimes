@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "19468a908cb5def7d83a62f6e42a732faf59d0c4a8309763d31d5ad245630db5",
-      "source": {
-        "revision": "f57fd6d4d4a9a02aef44c82958368a02aadba960",
-        "path": "README.md",
-        "sha256": "ada0cb4bf6fd92bc152101488eeeb43fa9c3a5f750ce1ee0c9dc11e4e510f2fd",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Section 3, p. 13 of arXiv v9, Conjecture 3.11 (8 September 2013)",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.11 credits Qing-Hu Hou with verification through one hundred."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $n$, there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ with the following property. For every adjacent sum $k$ in the list $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$, the integer $k$ is positive and both $6k-1$ and $6k+1$ are prime.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于循环排列相邻和与孪生素数的猜想 3.11",
           "value": "猜想要求同一个循环排列的每条边都满足孪生素数条件。若猜想成立，最大标签所在边上的相邻和可给出任意大的孪生素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 由正整数前提排除。n=1 时两个位置分别给出 0+1 和 1+0，按原文仍计两个相邻和。n=2 和 n=4 均在量词内。自然数减法在 k>0 时给出普通的 6k−1。",
+        "correspondence": {
+          "conclusion": "每个正整数 n 都有一个循环排列，其 n+1 个位置对应的相邻和全部满足 k>0、6k−1 为素数及 6k+1 为素数。",
+          "correspondence": "README 第 5 行把原文的集合成员关系展开成逐边判断。Target 第 4–9 行先对正整数 n 取一个 Fin (n+1) 上的排列，再对同一排列的所有位置检查取模后继及三项合取。管理登记中英文题面都明确列出 i_n+i_0，并保留相同下标和两个素性公式。",
+          "definitions": "循环排列将标签 0 到 n 各排一次，在位置 j 取当前标签与下一位置标签的普通整数和。最后一位的下一位是第 0 位。合格的相邻和 k 属于正整数，且 6k−1 和 6k+1 都是素数。两数之差恒为 2，因此这两个素性条件完整表达孪生素数条件。",
+          "hypotheses": "唯一的题设是 n 为正整数。冻结目标没有端点指定、奇偶限制、相邻和互异要求，也没有额外整除或互素条件。",
+          "reviewer": "site-review-6UCdFy9fxWHv0HGkwG5pJ3htPe2wabY67iVuUNB7EF8",
+          "scope": "登记范围是猜想 3.11 的完整命题。备注 3.11 前两句给出它对孪生素数猜想的蕴涵，并报告 Qing-Hu Hou 验证了正整数 n≤100。该上界属于验证范围。https://arxiv.org/pdf/1309.1679v9#page=13",
+          "source_statement": "孙智伟《Some new problems in additive combinatorics》第 3 节，arXiv:1309.1679v9 的 PDF 页码及印刷页码均为 13，Conjecture 3.11 标注提出日期 2013-09-08。原句为“For any positive integer $n$, there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ such that all the $n+1$ adjacent sums $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ belong to the set $\\{k\\in\\mathbb Z^+:6k-1\\text{ and }6k+1\\text{ are twin primes}\\}$.” https://arxiv.org/pdf/1309.1679v9#page=13"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数序、普通加乘、自然数减法与取模、Fin、Equiv.Perm 和 Nat.Prime。Nat.succ_pos n 仅证明取模除数为正，属于内部构造。",
+        "domains": "n 取全体正整数。纸面的位置和标签均为 0 至 n，Lean 用 Fin (n+1) 表示这两个范围。k 及两个素性表达式在 ℕ 中计算。",
+        "evidence": {
+          "audit_sha256": "76d0403ecc51d5c44a37818a7deb57413f14865d20830c3fdc70cb95edaf0f33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dae12c2c7abc77bb75ce8163456d3bc1d189c005408c734a8bd8f07e85b29c87"
+        },
+        "nonvacuity": "n=1 时排列 (0,1) 的两个位置都得到 k=1，对应素数 5 与 7。对每个允许的 n，Fin (n+1) 均有 n+1 个位置，存在排列的断言包含实际的逐边检验。",
+        "preparer": "site-publication-f57fd6d4d4a9a02aef44c82958368a02aadba960",
+        "reviewer": "site-review-6UCdFy9fxWHv0HGkwG5pJ3htPe2wabY67iVuUNB7EF8",
+        "source_sha256": "ada0cb4bf6fd92bc152101488eeeb43fa9c3a5f750ce1ee0c9dc11e4e510f2fd",
+        "target_digest": "19468a908cb5def7d83a62f6e42a732faf59d0c4a8309763d31d5ad245630db5"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 3, p. 13 of arXiv v9, Conjecture 3.11 (8 September 2013)",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.11 credits Qing-Hu Hou with verification through one hundred.",
+        "revision": "f57fd6d4d4a9a02aef44c82958368a02aadba960",
+        "sha256": "ada0cb4bf6fd92bc152101488eeeb43fa9c3a5f750ce1ee0c9dc11e4e510f2fd"
+      },
+      "state": "ready",
+      "target_digest": "19468a908cb5def7d83a62f6e42a732faf59d0c4a8309763d31d5ad245630db5"
     }
   }
 }
