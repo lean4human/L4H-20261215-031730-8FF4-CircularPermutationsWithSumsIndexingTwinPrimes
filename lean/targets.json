@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031730-8FF4-CircularPermutationsWithSumsIndexingTwinPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "19468a908cb5def7d83a62f6e42a732faf59d0c4a8309763d31d5ad245630db5",
+      "source": {
+        "revision": "f57fd6d4d4a9a02aef44c82958368a02aadba960",
+        "path": "README.md",
+        "sha256": "ada0cb4bf6fd92bc152101488eeeb43fa9c3a5f750ce1ee0c9dc11e4e510f2fd",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section 3, p. 13 of arXiv v9, Conjecture 3.11 (8 September 2013)",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.11 credits Qing-Hu Hou with verification through one hundred."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ with the following property. For every adjacent sum $k$ in the list $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$, the integer $k$ is positive and both $6k-1$ and $6k+1$ are prime.",
+          "title": "Sun’s Conjecture 3.11 on circular permutations whose adjacent sums index twin primes",
+          "value": "The conjecture requires twin-prime conditions on every edge of one circular ordering. The sums on edges incident to the largest label yield twin primes of unbounded size if the conjecture holds."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，都存在 $0,1,\\ldots,n$ 的一个循环排列 $(i_0,i_1,\\ldots,i_n)$，使得相邻和 $i_0+i_1,i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_0$ 中的每一个 $k$ 都是正整数，且 $6k-1$ 与 $6k+1$ 都是素数。",
+          "title": "孙智伟关于循环排列相邻和与孪生素数的猜想 3.11",
+          "value": "猜想要求同一个循环排列的每条边都满足孪生素数条件。若猜想成立，最大标签所在边上的相邻和可给出任意大的孪生素数。"
+        }
+      }
+    }
+  }
 }
